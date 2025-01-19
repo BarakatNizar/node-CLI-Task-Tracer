@@ -5,21 +5,25 @@ This project is aim to implement the CLI packages like Commander.js - Inquirer f
 
 Also for nice design and colorfull env , figlet , chulk and gradient pckgs.
 
-Usage: node index.js [options] [command]
+First run  `{npm install}` to install the required packages.
 
-Options:
-  -h, --help                            display help for command
+Then run `{node index.js}`
 
-Commands:
-  add <desc (text)>                     Add new Task
-  delete <id (Number) >                 Remove a task by its id
-  update <id (Number) > <desc (text) >  Update task description by its id
-  get-task <id (Number) >               Get Task by its id
-  mark-in-progress <id (Number) >       Mark task as `in-progress` by its id
-  mark-done <id (Number) >              Mark task as `done` by its id
-  list [status]                         Show all my tasks
-  listen                                Listen mode
-  help [command]                        display help for command
+    Usage: node index.js [options] [command]
+
+    Options:
+    -h, --help                            display help for command
+
+    Commands:
+      add <desc (text)>                     Add new Task
+      delete <id (Number) >                 Remove a task by its id
+      update <id (Number) > <desc (text) >  Update task description by its id
+      get-task <id (Number) >               Get Task by its id
+      mark-in-progress <id (Number) >       Mark task as `in-progress` by its id
+      mark-done <id (Number) >              Mark task as `done` by its id
+      list [status]                         Show all my tasks
+      listen                                Listen mode
+      help [command]                        display help for command
 
 
 
@@ -27,7 +31,7 @@ Commands:
 
 
 
-    Before you have to start a json-server server locally and the default port is 3000.
+    You have to start a json-server server locally with the default port 3000.
 
     It must be : "http://localhost:3000/tasks"
 

@@ -1,64 +1,67 @@
-https://roadmap.sh/projects/task-tracker
+# Task Tracer
 
-Task Tracer Node CLI project.
+A command-line task tracker built with Node.js. It provides commands to create, inspect, update, delete, and change the status of tasks from the terminal.
 
-This project is aim to implement the CLI packages like Commander.js - Inquirer for I/O processes along with terminal .
+The project was inspired by the [roadmap.sh Task Tracker challenge](https://roadmap.sh/projects/task-tracker).
 
-Also for nice design and colorfull env , figlet , chulk and gradient pckgs.
+## Features
 
-First run  `{npm install}` to install the required packages.
+- Add tasks with a text description.
+- List all tasks or filter by status.
+- Retrieve a task by its ID.
+- Update task descriptions.
+- Delete tasks.
+- Mark tasks as `todo`, `in-progress`, or `done`.
+- Interactive listen mode.
+- Colored terminal output and an ASCII-art CLI banner.
 
-Then run `{node index.js}`
+## Tech stack
 
-    Usage: node index.js [options] [command]
+- Node.js (ES modules)
+- Commander.js for command parsing
+- Inquirer for interactive terminal input
+- Chalk, Chalk Animation, Figlet, Gradient String, and Nano Spinner for terminal presentation
 
-    Options:
-    -h, --help                            display help for command
+## Requirements
 
-    Commands:
-      add <desc (text)>                     Add new Task
-      delete <id (Number) >                 Remove a task by its id
-      update <id (Number) > <desc (text) >  Update task description by its id
-      get-task <id (Number) >               Get Task by its id
-      mark-in-progress <id (Number) >       Mark task as `in-progress` by its id
-      mark-done <id (Number) >              Mark task as `done` by its id
-      list [status]                         Show all my tasks
-      listen                                Listen mode
-      help [command]                        display help for command
+- Node.js
+- npm
+- A JSON Server instance exposing a `/tasks` resource
 
+## Setup
 
+```bash
+git clone https://github.com/BarakatNizar/node-CLI-Task-Tracer.git
+cd node-CLI-Task-Tracer
+npm install
+```
 
+Start JSON Server so that the task endpoint is available at `http://localhost:3000/tasks`. If you use another endpoint, update the `taskURL` configuration in `manager.js`.
 
+## Usage
 
+```bash
+node index.js add "Prepare project documentation"
+node index.js list
+node index.js list todo
+node index.js list in-progress
+node index.js list done
+node index.js get-task 1
+node index.js update 1 "Review the documentation"
+node index.js mark-in-progress 1
+node index.js mark-done 1
+node index.js delete 1
+node index.js listen
+```
 
+Run `node index.js --help` to see the available commands.
 
-    You have to start a json-server server locally with the default port 3000.
+## Current limitations
 
-    It must be : "http://localhost:3000/tasks"
+- Task persistence depends on the separately running JSON Server.
+- The configured API URL must be reachable before task operations can succeed.
+- Automated tests are not currently configured.
 
-    
-    Otherwise you have to change the variable in `manager.js` file :
-        
-        taskURL = "YOUR API" .
-    
+## Author
 
-        Usages:
-
-        node index.js add "description"
-
-        node index.js update 0 "newDesc" 
-
-        node index.js list
-        node index.js list done
-        node index.js list todo
-        node index.js list in-progress
-
-
-
-
-And for listen mode:
-    just run :
-        
-        node index.js listen
-
-
+[BarakatNizar](https://github.com/BarakatNizar)
